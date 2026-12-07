@@ -39,12 +39,14 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
 | Težina glasa                          | Svaki glas vrijedi jednako: jedan glas po igraču po glasanju. Glas košta 5 bodova, koji se spaljuju.                                                                                                                                                                                                             |
 | Promjena glasa                        | Nije moguća.                                                                                                                                                                                                                                                                                                     |
 | Bodovi usred glasanja                 | Dodjela bodova dopuštena je i dok glasanje traje. Saldo se provjerava u trenutku glasanja.                                                                                                                                                                                                                       |
-| Kada se vidi rezultat                 | Broj glasova po temi može se pročitati tek nakon isteka roka. Glasanje nije tajno: svaka transakcija glasanja javno je vidljiva na blockchainu. Glasanje završava samim istekom roka, a izričit poziv zatvaranja ne postoji.                                                                                     |
+| Kada se vidi rezultat                 | Funkcija rezultat vraća broj glasova tek nakon isteka roka. Glasovi se ipak mogu prebrojati i ranije iz javnih transakcija i memorije ugovora. Glasanje nije tajno: svaka transakcija glasanja javno je vidljiva na blockchainu. Glasanje završava samim istekom roka, a izričit poziv zatvaranja ne postoji.    |
 | Neriješeno                            | Ugovor ne određuje pobjednika, nego vraća broj glasova po temi. Sučelje iz toga prikazuje pobjedničku temu, neriješeno (dvije ili više tema s jednakim najvećim brojem glasova) ili da nitko nije glasao. Kod neriješenog voditelj ručno otvara novo glasanje s izjednačenim temama, kao i svako drugo glasanje. |
 | Teme                                  | Tema ne smije biti prazna; to provjerava ugovor. Teme se ne smiju ponavljati unutar istog glasanja; to provjerava sučelje, ugovor ne.                                                                                                                                                                            |
 | Uklanjanje voditelja tijekom glasanja | Glasanje koje je taj voditelj otvorio normalno se nastavlja do isteka roka.                                                                                                                                                                                                                                      |
 
 ## Funkcije
+
+Kad vrijedi više uvjeta za pad istodobno, vraća se poruka prvog uvjeta redom kojim su navedeni u „Kada pada”.
 
 ### Ugovor tokena: KvizBodovi
 
@@ -143,7 +145,7 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
 #### Funkcije za čitanje
 
 - **Tko:** bilo tko
-- **Funkcije:** `name`, `symbol`, `decimals`, `totalSupply`, `balanceOf(adresa)`, `owner`, `jeVoditelj(adresa)`, `modulGlasanja`
+- **Funkcije:** `name`, `symbol`, `decimals`, `totalSupply`, `balanceOf(adresa)`, `allowance(adresa, adresa)` (uvijek 0), `owner`, `jeVoditelj(adresa)`, `modulGlasanja`
 - **Kada pada:** ne padaju
 
 ### Ugovor modula: Glasanje
@@ -162,6 +164,7 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
 - **Što radi:** stvara novo glasanje sa sljedećim rednim brojem (prvo glasanje ima broj 1). Bilježi teme, početak (trenutno vrijeme bloka) i kraj (početak + trajanje). Glasanje je otvoreno dok je vrijeme bloka manje od kraja.
 - **Kada pada:**
   - pozivatelj nije voditelj → `Samo voditelj`
+  - modul glasanja u tokenu nije ovaj ugovor → `Modul nije postavljen`
   - tema je manje od 2 ili više od 5 → `Potrebno od 2 do 5 tema`
   - neka tema je prazan tekst → `Tema ne smije biti prazna`
   - trajanje je manje od 1 ili veće od 1440 minuta → `Trajanje mora biti od 1 do 1440 minuta`
@@ -170,13 +173,13 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
 #### glasaj
 
 - **Tko:** igrač (vlasnik nema bodova pa ne može glasati)
-- **Ulaz:** redni broj teme u trenutno otvorenom glasanju
+- **Ulaz:** indeks teme u trenutno otvorenom glasanju, od 0 (prva tema ima indeks 0)
 - **Što radi:** igraču spaljuje 5 bodova preko funkcije `spali` u tokenu, temi dodaje jedan glas i bilježi da je igrač glasao u tom glasanju
 - **Kada pada:**
   - nijedno glasanje nije otvoreno → `Nema otvorenog glasanja`
   - pozivatelj je voditelj → `Voditelj ne glasa`
   - pozivatelj je već glasao u ovom glasanju → `Vec ste glasali`
-  - tema s tim rednim brojem ne postoji → `Nepostojeca tema`
+  - tema s tim indeksom ne postoji → `Nepostojeca tema`
   - pozivatelj ima manje od 5 bodova → `Nedovoljno bodova`
   - modul nije postavljen u tokenu → `Samo modul glasanja` (poruka dolazi iz tokena)
 
@@ -187,7 +190,7 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
 - **Što radi:** vraća broj glasova za svaku temu, redom kojim su teme zadane. Pobjednika ili neriješeno iz tih brojeva prikazuje sučelje.
 - **Kada pada:**
   - glasanje s tim brojem ne postoji → `Glasanje ne postoji`
-  - rok još nije istekao → `Glasanje jos traje`
+  - rok još nije istekao (vrijeme bloka manje od kraja) → `Glasanje jos traje`
 
 #### Funkcije za čitanje
 
@@ -274,10 +277,10 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
 - **K8**
   - Zadano: adresa A je voditelj.
   - Kada: vlasnik poziva ukloniVoditelja(A).
-  - Tada: jeVoditelj(A) vraća ne, a A više ne može dodjeljivati bodove.
+  - Tada: jeVoditelj(A) vraća ne, a dodijeliBodove koji poziva A pada s porukom `Samo voditelj`.
 - **K9**
   - Zadano: V je voditelj.
-  - Kada: V pokušava ukloniti vlasnika ili dodati odnosno ukloniti voditelja.
+  - Kada: V poziva dodajVoditelja ili ukloniVoditelja.
   - Tada: poziv pada s greskom OwnableUnauthorizedAccount, a vlasnik ostaje isti.
 
 **Dodjela bodova**
@@ -364,8 +367,8 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
 
 - **K27**
   - Zadano: glasanje je otvoreno, a igrač I ima 7 bodova i nije glasao.
-  - Kada: I glasa za temu 2.
-  - Tada: I ima 2 boda, ukupna količina se smanji za 5, tema 2 ima jedan glas više, a jeGlasao vraća da.
+  - Kada: I glasa za temu s indeksom 1.
+  - Tada: I ima 2 boda, ukupna količina se smanji za 5, jeGlasao vraća da, a nakon isteka roka rezultat za temu s indeksom 1 vraća 1.
 - **K28**
   - Zadano: glasanje je otvoreno, a igrač I ima 4 boda.
   - Kada: I glasa.
@@ -373,7 +376,7 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
 - **K29**
   - Zadano: igrač I je već glasao u otvorenom glasanju i ima još barem 5 bodova.
   - Kada: I ponovno glasa, za istu ili drugu temu.
-  - Tada: poziv pada s porukom `Vec ste glasali`, a glas i saldo ostaju nepromijenjeni.
+  - Tada: poziv pada s porukom `Vec ste glasali`, saldo ostaje nepromijenjen, a nakon isteka roka rezultat pokazuje samo prvi glas.
 - **K30**
   - Zadano: glasanje je otvoreno, a igrač I ima 3 boda.
   - Kada: voditelj dodijeli I 2 boda, a zatim I glasa.
@@ -384,7 +387,7 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
   - Tada: poziv pada s porukom `Voditelj ne glasa`.
 - **K32**
   - Zadano: glasanje s 3 teme je otvoreno.
-  - Kada: igrač glasa za temu koja ne postoji.
+  - Kada: igrač glasa za temu s indeksom 3.
   - Tada: poziv pada s porukom `Nepostojeca tema`.
 - **K33**
   - Zadano: nijedno glasanje nije otvoreno, ili je rok zadnjeg istekao.
@@ -402,7 +405,7 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
   - Kada: bilo tko traži rezultat glasanja br. 1.
   - Tada: rezultat vraća 4, 2 i 0.
 - **K36**
-  - Zadano: V je voditelj.
+  - Zadano: V je voditelj, a vlasnik nije voditelj.
   - Kada: V poziva dodijeliBodove s adresom vlasnika.
   - Tada: poziv pada s porukom `Vlasnik ne skuplja bodove`.
 - **K37**
@@ -414,13 +417,27 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
   - Kada: bilo tko traži rezultat glasanja br. 9.
   - Tada: poziv pada s porukom `Glasanje ne postoji`.
 - **K39**
-  - Zadano: ugovor postoji.
-  - Kada: vlasnik poziva transferOwnership ili renounceOwnership.
+  - Zadano: pozivatelj je vlasnik ili bilo tko drugi.
+  - Kada: pozivatelj poziva transferOwnership ili renounceOwnership.
   - Tada: poziv pada s porukom `Promjena vlasnistva nije dozvoljena`, a owner ostaje isti.
 - **K40**
   - Zadano: V je voditelj i nijedno glasanje nije otvoreno.
   - Kada: V otvara glasanje u kojem je jedna od tema prazan tekst.
   - Tada: poziv pada s porukom `Tema ne smije biti prazna`.
+
+- **K41**
+  - Zadano: modul glasanja u tokenu nije postavljen.
+  - Kada: voditelj otvara glasanje.
+  - Tada: poziv pada s porukom `Modul nije postavljen`, a brojGlasanja se ne mijenja.
+
+- **K42**
+  - Zadano: I je glasao u glasanju 1, rok je istekao, otvoreno je glasanje 2, a I ima 5 bodova.
+  - Kada: I glasa u glasanju 2.
+  - Tada: glas uspijeva, I ima 0 bodova, a jeGlasao(2, I) vraća da.
+- **K43**
+  - Zadano: glasanje je otvoreno, a vlasnik nije voditelj.
+  - Kada: vlasnik glasa.
+  - Tada: poziv pada s porukom `Nedovoljno bodova`.
 
 ## Izvan opsega
 
@@ -436,6 +453,10 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
 - tajnost glasanja: svaka transakcija glasanja javno je vidljiva na blockchainu
 - provjera ponavljanja tema na lancu (provjerava je sučelje)
 - određivanje pobjednika na lancu (određuje ga sučelje iz broja glasova)
+- provjera da je postavljeni modul stvarno ugovor Glasanje: vlasniku se vjeruje, a modul se postavlja jednom i javno je vidljiv (prihvaćeni rizik)
+- ograničenje da voditelj ne dodjeljuje bodove vlastitim drugim adresama: voditeljima se vjeruje, kao i kod upisa dolazaka (prihvaćeni rizik)
+- duljina teme, teme od samih razmaka i ponavljanje tema pri izravnom pozivu ugovora (za sadržaj tema odgovoran je voditelj)
+- gašenje ugovora prethodne sezone: stari ugovori i dalje postoje, a sučelje koristi samo adrese aktualne sezone
 
 ## Otvorena pitanja
 
