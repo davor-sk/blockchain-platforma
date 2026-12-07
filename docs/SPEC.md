@@ -6,7 +6,7 @@ Aplikacija za ligu pub kviza. Igrači dobivaju bodove za dolaske i plasmane, a b
 
 Bodovi su ERC-20 token zajednice **KvizBodovi (KVIZ)**. Token ima 0 decimala, pa 1 token vrijedi točno 1 bod. Tokeni nisu prenosivi. Troše se samo glasanjem: jedan glas spaljuje 5 bodova.
 
-Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova sezona znači objavu novih ugovora. Stanja iz prethodne sezone ne prenose se.
+Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova sezona znači objavu novih ugovora. Stanja iz prethodne sezone ne prenose se. Modul Glasanje u kodu se zove KvizBodoviModul.
 
 ## Korisnici i uloge
 
@@ -47,6 +47,7 @@ Jedna sezona lige je jedan par ugovora: token KvizBodovi i modul Glasanje. Nova 
 ## Funkcije
 
 Kad vrijedi više uvjeta za pad istodobno, vraća se poruka prvog uvjeta redom kojim su navedeni u „Kada pada”.
+Ugovori ne emitiraju vlastite događaje; koriste se samo standardni događaji iz OpenZeppelina (Transfer, Approval, OwnershipTransferred).
 
 ### Ugovor tokena: KvizBodovi
 
@@ -195,7 +196,7 @@ Kad vrijedi više uvjeta za pad istodobno, vraća se poruka prvog uvjeta redom k
 #### Funkcije za čitanje
 
 - **Tko:** bilo tko
-- **Funkcije:** `token`, `brojGlasanja`, `jeOtvoreno`, `podaciGlasanja(redni broj)` (teme, početak, kraj, ali ne i glasovi), `jeGlasao(redni broj, adresa)`
+- **Funkcije:** `token`, `brojGlasanja`, `jeOtvoreno()`, `podaciGlasanja(redni broj)` (teme, početak, kraj, ali ne i glasovi), `jeGlasao(redni broj, adresa)`
 - **Kada pada:** `podaciGlasanja` i `jeGlasao` za nepostojeći redni broj → `Glasanje ne postoji`
 
 ## Matrica ovlasti
@@ -231,6 +232,8 @@ Kad vrijedi više uvjeta za pad istodobno, vraća se poruka prvog uvjeta redom k
 - `brojGlasanja`: broj zadnjeg otvorenog glasanja (0 ako ga nije bilo)
 - `glasanja`: redni broj → { teme (2–5 tekstova), početak, kraj, glasovi po temi }
 - `glasao`: redni broj glasanja → adresa → da/ne
+
+- Svi brojevi (iznosi, trajanje, indeks teme, redni broj glasanja, početak, kraj, glasovi) su tipa `uint256`.
 
 ## Što se NE sprema na blockchain
 
@@ -439,6 +442,16 @@ Kad vrijedi više uvjeta za pad istodobno, vraća se poruka prvog uvjeta redom k
   - Kada: vlasnik glasa.
   - Tada: poziv pada s porukom `Nedovoljno bodova`.
 
+- **K44**
+  - Zadano: ugovor KvizBodovi postoji, a igrač I ima 10 bodova.
+  - Kada: bilo tko poziva allowance(I, bilo koja adresa).
+  - Tada: vraća 0.
+
+- **K45**
+  - Zadano: ugovor KvizBodovi je objavljen na adresi T.
+  - Kada: objavljuje se ugovor Glasanje s adresom T, odnosno s nultom adresom.
+  - Tada: u prvom slučaju token() vraća T, a u drugom objava pada s porukom `Neispravna adresa`.
+
 ## Izvan opsega
 
 - prijenos vlasništva, odricanje od vlasništva i oporavak pristupa ako vlasnik izgubi ključ (prihvaćeni rizik)
@@ -464,4 +477,29 @@ Nema otvorenih pitanja. Sve odluke su upisane u odgovarajuće odjeljke.
 
 ## Sljedivost
 
-(popunjava se u etapi 3)
+| Funkcija                             | Kriteriji                                   |
+| ------------------------------------ | ------------------------------------------- |
+| name, symbol, decimals               | K1                                          |
+| totalSupply                          | K1, K10, K27                                |
+| balanceOf                            | K10, K15, K16, K27, K28, K30, K42           |
+| allowance                            | K44                                         |
+| transfer                             | K15                                         |
+| transferFrom                         | K16                                         |
+| approve                              | K37                                         |
+| owner                                | K9, K39                                     |
+| transferOwnership, renounceOwnership | K39                                         |
+| dodajVoditelja                       | K2, K3, K4, K5, K6, K9                      |
+| ukloniVoditelja                      | K3, K7, K8, K9                              |
+| jeVoditelj                           | K2, K5, K8                                  |
+| dodijeliBodove                       | K8, K10, K11, K12, K13, K14, K30, K36       |
+| postaviModulGlasanja                 | K17, K18, K19                               |
+| modulGlasanja                        | K17                                         |
+| spali                                | K20, K27                                    |
+| konstruktor modula, token            | K45                                         |
+| otvoriGlasanje                       | K21, K22, K23, K24, K25, K26, K40, K41      |
+| glasaj                               | K27, K28, K29, K30, K31, K32, K33, K42, K43 |
+| rezultat                             | K27, K29, K34, K35, K38                     |
+| brojGlasanja                         | K21, K41                                    |
+| jeOtvoreno                           | K26                                         |
+| podaciGlasanja                       | K21                                         |
+| jeGlasao                             | K27, K42                                    |

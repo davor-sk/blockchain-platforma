@@ -76,3 +76,10 @@ AI se držao upute i nije predlagao nove funkcionalnosti, ali je u pitanjima nud
 | 1.6 ERC-20 događaji i allowance                           | odbijeno                    | OpenZeppelin već rješava to pitanje                                                                                                                                     |
 | 4.5 Razdvajanje kriterija s „ili“                         | odbijeno                    | jedan test već može provjeriti obje grane, razdvajanje bi udvostručilo broj kriterija                                                                                   |
 | 3.6 Duljina i duplikati tema                              | odbijeno (izvan opsega)     | za sadržaj teme je odgovoran voditelj                                                                                                                                   |
+
+### 2026-12-07 — E3: sučelje ugovora
+
+- **Tražio sam:** da AI iz SPEC-a napiše dva sučelja, IKvizBodoviToken i IKvizBodoviModul, bez implementacije, s oznakama kriterija iznad svake funkcije, i da me pita umjesto da pretpostavlja
+- **AI je vratio:** prije pisanja postavio je 4 pitanja: o događajima, tipovima brojeva, ERC-20/Ownable funkcijama i potpisu jeOtvoreno, zatim je napisao sučelje u kojem token nasljeđuje IERC20Metadata, sam je označio da 3 funkcije nemaju kriterij
+- **Provjerio i ispravio:** našli smo 4 rupe u SPEC-u, odgovore sam upisao u SPEC - dodao sam K44 i K45 za funkcije bez kriterija, složio tablicu sljedivosti, te se sučelje kompajliralo u Remixu s 0.8.24 bez grešaka
+- **Naučio sam:** da pitanja koja AI postavlja otkrivaju što sam zaboravio odlučiti u specifikaciji, te zašto je nasljeđivanje IERC20Metadata bolje od ponovnog deklariranja svih ERC-20 funkcija (ugovor bi morao pisati dodatnu override kod svake funkcije, ista bi se funkcija nalazila na 2 mjesta)
