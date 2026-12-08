@@ -109,3 +109,24 @@ AI se držao upute i nije predlagao nove funkcionalnosti, ali je u pitanjima nud
 - **AI je vratio:** 24 testa u test/KvizBodovi.test.js, npx hardhat test je prošao (24 passing)
 - **Provjerio i ispravio:** svi testovi su prošli iz prve, te sam napravio provjeru: u funkciji dodijeliBodove zakomentirao sam require(voditelji[msg.sender], "Samo voditelj"). Pala su 2 testa, K8 i K12, s porukom "Expected transaction to be reverted with reason 'Samo voditelj', but it didn't revert". Kad sam vratio redak, opet je prošlo svih 24 testa.
 - **Naučio sam:** da sam prolazak svih testova ne znači autoamtski da sve radi dobro, tek nakon što sam namjerno pokvario kod i opet testirao, potvrdilo se da testovi hvataju greške ispravno
+
+### 2026-12-08 - E4: greška AI-ja 1 — krivi alat, kod nije provjeren
+
+- **Tražio sam:** sučelje, ugovor tokena i modul glasanja u Solidityju
+- **AI je vratio:** kod uz napomenu da ga nije mogao kompajlirati, i svaki put prijedlog da ga provjerim s "forge build", iako projekt koristi Hardhat
+- **Provjerio i ispravio:** sve sam sam kompajlirao (Remix s 0.8.24, zatim npx hardhat build) i tek onda koristio
+- **Naučio sam:** da AI često pretpostavlja koji alat koristim, bez da postavi pitanje i provjeri
+
+### 2026-12-08 — E4: greška AI-ja 2 - poruka "Samo vlasnik"
+
+- **Tražio sam:** (u E2) specifikaciju s točnim porukama grešaka za funkcije vlasnika
+- **AI je vratio:** poruku "Samo vlasnik" za dodajVoditelja, ukloniVoditelja i postaviModulGlasanja
+- **Provjerio i ispravio:** ugovor koristi OpenZeppelin Ownable i onlyOwner, koji pada s greškom OwnableUnauthorizedAccount, a ne s našom porukom. Ispravio sam SPEC, a testovi K3, K9 i K19 sada koriste revertedWithCustomError i prolaze. Da to nisam ispravio, ta tri testa bi pala.
+- **Naučio sam:** da onlyOwner prvo provjeri pozivatelja prije nego se izvrši moja funkcija i odmah padne s greškom, tako da je moja poruka beskorisna u ovom slučaju, što je AI previdio
+
+### 2026-12-08 — E4: greška AI-ja 3 - pretpostavka umjesto pitanja
+
+- **Tražio sam:** sučelje uz izričitu uputu "ako nešto nije u specifikaciji, nemoj pretpostavljati, nego mi postavi pitanje"
+- **AI je vratio:** sučelje s licencom MIT koju je sam odabrao, tek nakon toga je napomenuo da licenca nije u specifikaciji
+- **Provjerio i ispravio:** licenca MIT je za ovaj projekt u redu pa sam je zadržao
+- **Naučio sam:** da se AI ne drži uvijek upute, pa svaki rezultat treba pročitati, a ne samo pokrenuti

@@ -507,3 +507,53 @@ Nema otvorenih pitanja. Sve odluke su upisane u odgovarajuće odjeljke.
 | jeOtvoreno                           | K26                                         |
 | podaciGlasanja                       | K21                                         |
 | jeGlasao                             | K27, K42                                    |
+
+### Kriterij → test
+
+| Kriterij | Datoteka                | Test                                                                                                      |
+| -------- | ----------------------- | --------------------------------------------------------------------------------------------------------- |
+| K1       | KvizBodovi.test.js      | K1: nakon objave naziv je KvizBodovi, oznaka KVIZ, 0 decimala i ukupna količina 0                         |
+| K2       | KvizBodovi.test.js      | K2: vlasnik dodaje adresu A i jeVoditelj(A) vraća da                                                      |
+| K3       | KvizBodovi.test.js      | K3: dodajVoditelja i ukloniVoditelja koje ne poziva vlasnik padaju s OwnableUnauthorizedAccount           |
+| K4       | KvizBodovi.test.js      | K4: ponovno dodavanje istog voditelja pada s porukom Adresa je vec voditelj                               |
+| K5       | KvizBodovi.test.js      | K5: vlasnik dodaje sam sebe za voditelja i jeVoditelj(vlasnik) vraća da                                   |
+| K6       | KvizBodovi.test.js      | K6: dodajVoditelja s nultom adresom pada s porukom Neispravna adresa                                      |
+| K7       | KvizBodovi.test.js      | K7: ukloniVoditelja za adresu koja nije voditelj pada s porukom Adresa nije voditelj                      |
+| K8       | KvizBodovi.test.js      | K8: uklonjeni voditelj više nije voditelj i ne može dodjeljivati bodove                                   |
+| K9       | KvizBodovi.test.js      | K9: voditelj ne može dodavati ni uklanjati voditelje, a vlasnik ostaje isti                               |
+| K10      | KvizBodovi.test.js      | K10: voditelj dodjeljuje igraču 4 boda, igrač ima 4, a ukupna količina poraste za 4                       |
+| K11      | KvizBodovi.test.js      | K11: dodjela iznosa 0 ili 5 pada s porukom Iznos mora biti od 1 do 4                                      |
+| K12      | KvizBodovi.test.js      | K12: igrač ili vlasnik koji nije voditelj ne može dodjeljivati bodove (Samo voditelj)                     |
+| K13      | KvizBodovi.test.js      | K13: dodjela drugom voditelju ili sebi pada s porukom Voditelj ne skuplja bodove                          |
+| K14      | KvizBodovi.test.js      | K14: dodjela nultoj adresi pada s porukom Neispravna adresa                                               |
+| K15      | KvizBodovi.test.js      | K15: transfer pada s porukom Tokeni nisu prenosivi, a saldo ostaje 10                                     |
+| K16      | KvizBodovi.test.js      | K16: transferFrom s igračem kao pošiljateljem pada s porukom Tokeni nisu prenosivi, a saldo ostaje 10     |
+| K17      | KvizBodovi.test.js      | K17: vlasnik postavlja modul M i modulGlasanja vraća M                                                    |
+| K18      | KvizBodovi.test.js      | K18: ponovno postavljanje modula pada s porukom Modul je vec postavljen                                   |
+| K19      | KvizBodovi.test.js      | K19: postaviModulGlasanja koje ne poziva vlasnik pada s OwnableUnauthorizedAccount                        |
+| K20      | KvizBodovi.test.js      | K20: spali koje ne poziva postavljeni modul (vlasnik, voditelj, igrač) pada s porukom Samo modul glasanja |
+| K21      | KvizBodoviModul.test.js | K21: voditelj otvara glasanje s 3 teme i 60 minuta                                                        |
+| K22      | KvizBodoviModul.test.js | K22: 1 ili 6 tema pada s 'Potrebno od 2 do 5 tema'                                                        |
+| K23      | KvizBodoviModul.test.js | K23: trajanje 0 ili 1441 minuta pada                                                                      |
+| K24      | KvizBodoviModul.test.js | K24: novo glasanje dok je jedno otvoreno pada                                                             |
+| K25      | KvizBodoviModul.test.js | K25: pozivatelj koji nije voditelj ne može otvoriti glasanje                                              |
+| K26      | KvizBodoviModul.test.js | K26: nakon isteka roka voditelj otvara novo glasanje                                                      |
+| K27      | KvizBodoviModul.test.js | K27: igrač sa 7 bodova glasa za temu 1                                                                    |
+| K28      | KvizBodoviModul.test.js | K28: igrač s 4 boda ne može glasati                                                                       |
+| K29      | KvizBodoviModul.test.js | K29: drugi glas istog igrača pada, vrijedi samo prvi                                                      |
+| K30      | KvizBodoviModul.test.js | K30: bodovi dodijeljeni usred glasanja omogućuju glas                                                     |
+| K31      | KvizBodoviModul.test.js | K31: voditelj ne glasa                                                                                    |
+| K32      | KvizBodoviModul.test.js | K32: glas za nepostojeću temu (indeks 3 od 3 teme) pada                                                   |
+| K33      | KvizBodoviModul.test.js | K33: glas bez otvorenog glasanja ili nakon isteka roka pada                                               |
+| K34      | KvizBodoviModul.test.js | K34: rezultat dok glasanje traje pada                                                                     |
+| K35      | KvizBodoviModul.test.js | K35: nakon roka rezultat vraća 4, 2 i 0                                                                   |
+| K36      | KvizBodovi.test.js      | K36: dodjela vlasniku koji nije voditelj pada s porukom Vlasnik ne skuplja bodove                         |
+| K37      | KvizBodovi.test.js      | K37: approve pada s porukom Tokeni nisu prenosivi                                                         |
+| K38      | KvizBodoviModul.test.js | K38: rezultat nepostojećeg glasanja br. 9 pada                                                            |
+| K39      | KvizBodovi.test.js      | K39: transferOwnership i renounceOwnership padaju za vlasnika i bilo koga, a owner ostaje isti            |
+| K40      | KvizBodoviModul.test.js | K40: prazna tema pada                                                                                     |
+| K41      | KvizBodoviModul.test.js | K41: modul koji nije postavljen u tokenu ne otvara glasanje                                               |
+| K42      | KvizBodoviModul.test.js | K42: igrač koji je glasao u glasanju 1 glasa i u glasanju 2                                               |
+| K43      | KvizBodoviModul.test.js | K43: vlasnik koji nije voditelj ne može glasati                                                           |
+| K44      | KvizBodovi.test.js      | K44: allowance(igrač, bilo koja adresa) vraća 0                                                           |
+| K45      | KvizBodoviModul.test.js | K45: objava modula s adresom tokena i s nultom adresom                                                    |
