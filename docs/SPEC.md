@@ -183,7 +183,7 @@ Ugovori ne emitiraju vlastite događaje; koriste se samo standardni događaji iz
   - pozivatelj je već glasao u ovom glasanju → `Vec ste glasali`
   - tema s tim indeksom ne postoji → `Nepostojeca tema`
   - pozivatelj ima manje od 5 bodova → `Nedovoljno bodova`
-  - modul nije postavljen u tokenu → `Samo modul glasanja` (poruka dolazi iz tokena)
+  - modul nije postavljen u tokenu → `Samo modul glasanja` (poruka dolazi iz tokena; u praksi se ne može dogoditi jer otvoriGlasanje pada s `Modul nije postavljen`, K41)
 
 #### rezultat
 
@@ -424,11 +424,13 @@ Ugovori ne emitiraju vlastite događaje; koriste se samo standardni događaji iz
   - Kada: pozivatelj poziva transferOwnership ili renounceOwnership.
   - Tada: poziv pada s porukom `Promjena vlasnistva nije dozvoljena`, a owner ostaje isti.
 - **K40**
+
   - Zadano: V je voditelj i nijedno glasanje nije otvoreno.
   - Kada: V otvara glasanje u kojem je jedna od tema prazan tekst.
   - Tada: poziv pada s porukom `Tema ne smije biti prazna`.
 
 - **K41**
+
   - Zadano: modul glasanja u tokenu nije postavljen.
   - Kada: voditelj otvara glasanje.
   - Tada: poziv pada s porukom `Modul nije postavljen`, a brojGlasanja se ne mijenja.
@@ -438,11 +440,13 @@ Ugovori ne emitiraju vlastite događaje; koriste se samo standardni događaji iz
   - Kada: I glasa u glasanju 2.
   - Tada: glas uspijeva, I ima 0 bodova, a jeGlasao(2, I) vraća da.
 - **K43**
+
   - Zadano: glasanje je otvoreno, a vlasnik nije voditelj.
   - Kada: vlasnik glasa.
   - Tada: poziv pada s porukom `Nedovoljno bodova`.
 
 - **K44**
+
   - Zadano: ugovor KvizBodovi postoji, a igrač I ima 10 bodova.
   - Kada: bilo tko poziva allowance(I, bilo koja adresa).
   - Tada: vraća 0.
