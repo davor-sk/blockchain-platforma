@@ -102,3 +102,10 @@ AI se držao upute i nije predlagao nove funkcionalnosti, ali je u pitanjima nud
 ![K10](slike/e3_k10.png)
 ![K12](slike/e3_k12.png)
 ![K15](slike/e3_k15.png)
+
+### 2026-12-08 - E4: testovi tokena i mutacijska provjera
+
+- **Tražio sam:** da AI iz SPEC-a i ugovora KvizBodovi napiše Hardhat 3 testove (JavaScript, ESM, ethers v6) za kriterije tokena K1–K20, K36, K37, K39 i K44, jedan test po kriteriju, s oznakom kriterija u nazivu
+- **AI je vratio:** 24 testa u test/KvizBodovi.test.js, npx hardhat test je prošao (24 passing)
+- **Provjerio i ispravio:** svi testovi su prošli iz prve, te sam napravio provjeru: u funkciji dodijeliBodove zakomentirao sam require(voditelji[msg.sender], "Samo voditelj"). Pala su 2 testa, K8 i K12, s porukom "Expected transaction to be reverted with reason 'Samo voditelj', but it didn't revert". Kad sam vratio redak, opet je prošlo svih 24 testa.
+- **Naučio sam:** da sam prolazak svih testova ne znači autoamtski da sve radi dobro, tek nakon što sam namjerno pokvario kod i opet testirao, potvrdilo se da testovi hvataju greške ispravno
