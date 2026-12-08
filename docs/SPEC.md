@@ -104,6 +104,7 @@ Ugovori ne emitiraju vlastite događaje; koriste se samo standardni događaji iz
 - **Tko:** modul glasanja
 - **Ulaz:** adresa igrača, iznos
 - **Što radi:** igraču smanjuje saldo za zadani iznos i za isto toliko smanjuje ukupnu količinu
+- **Napomena:** modul uvijek šalje iznos 5 i adresu igrača koji glasa, pa token ne provjerava iznos 0 ni nultu adresu.
 - **Kada pada:**
   - pozivatelj nije postavljeni modul glasanja → `Samo modul glasanja`
   - igrač ima manje od zadanog iznosa → `Nedovoljno bodova`
@@ -222,8 +223,7 @@ Ugovori ne emitiraju vlastite događaje; koriste se samo standardni događaji iz
 - `owner`: adresa (iz OpenZeppelin Ownable)
 - `voditelji`: adresa → da/ne
 - `modulGlasanja`: adresa (prazna dok se ne postavi)
-- `salda`: adresa → broj tokena
-- `ukupnaKolicina`: broj
+- salda i ukupna količina: vodi ih OpenZeppelin ERC20 (`_balances`, `_totalSupply`), a čitaju se preko `balanceOf` i `totalSupply`
 - naziv, oznaka i decimale (KvizBodovi, KVIZ, 0)
 
 **Glasanje**
