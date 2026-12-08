@@ -83,3 +83,22 @@ AI se držao upute i nije predlagao nove funkcionalnosti, ali je u pitanjima nud
 - **AI je vratio:** prije pisanja postavio je 4 pitanja: o događajima, tipovima brojeva, ERC-20/Ownable funkcijama i potpisu jeOtvoreno, zatim je napisao sučelje u kojem token nasljeđuje IERC20Metadata, sam je označio da 3 funkcije nemaju kriterij
 - **Provjerio i ispravio:** našli smo 4 rupe u SPEC-u, odgovore sam upisao u SPEC - dodao sam K44 i K45 za funkcije bez kriterija, složio tablicu sljedivosti, te se sučelje kompajliralo u Remixu s 0.8.24 bez grešaka
 - **Naučio sam:** da pitanja koja AI postavlja otkrivaju što sam zaboravio odlučiti u specifikaciji, te zašto je nasljeđivanje IERC20Metadata bolje od ponovnog deklariranja svih ERC-20 funkcija (ugovor bi morao pisati dodatnu override kod svake funkcije, ista bi se funkcija nalazila na 2 mjesta)
+
+### 2026-12-08 — E3: ugovor tokena
+
+- **Tražio sam:** ugovor KvizBodovi koji implementira sučelje, na OpenZeppelin ERC20 i Ownable, s porukama iz SPEC-a
+- **AI je vratio:** ugovor koji sam nije mogao kompajlirati, 2 pitanja: spali s iznosom 0 i imena podataka u modelu
+- **Provjerio i ispravio:** kompajlirao sam u Remixu s 0.8.24 bez grešaka, odgovore na pitanja upisao u SPEC, te pročitao ugovor redak po redak
+- **Naučio sam:** zašto spali sam provjerava saldo prije \_burn, zašto je mapping voditelji private ili kako \_mint radi iako je transfer zatvoren
+
+### 2026-12-08 — E3: provjera tokena u Remix VM-u
+
+| Kriterij | Što sam kliknuo                                                                                   | Očekivano                                     | Dobiveno (poruka iz konzole)                                             |
+| -------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
+| K10      | račun 1 dodao račun 2 za voditelja, račun 2 pozvao dodijeliBodove(račun 3, 4), balanceOf(račun 3) | saldo 4, ukupna količina 4                    | saldo 4, ukupna količina 4                                               |
+| K12      | račun 3 pozvao dodijeliBodove(račun 4, 1)                                                         | Pada: "Samo voditelj"                         | Reason provided by the contract: "Samo voditelj".                        |
+| K15      | račun 3 pozvao transfer(račun 4, 1)                                                               | Pada: "Tokeni nisu prenosivi", saldo ostaje 4 | Reason provided by the contract: "Tokeni nisu prenosivi". Saldo ostao 4. |
+
+![K10](slike/e3_k10.png)
+![K12](slike/e3_k12.png)
+![K15](slike/e3_k15.png)
