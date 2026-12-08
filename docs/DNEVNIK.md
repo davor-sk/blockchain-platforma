@@ -5,7 +5,7 @@
 - **Niša:** Aplikacija za pub kviz ligu: igrači dobivaju bodove za dolaske i plasmane, a bodovima stječu pravo glasa o temi iduće posebne runde
 - **Modul:** glasanje
 
-## E1 — Prva transakcija (2026-12-06)
+## E1 - Prva transakcija (2026-12-06)
 
 | Podatak     | Vrijednost                                                                                                              |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------- |
@@ -43,14 +43,14 @@ AI se držao upute i nije predlagao nove funkcionalnosti, ali je u pitanjima nud
 | Bodovanje svih igrača prema poretku       | Boduju se samo prva tri mjesta (3/2/1) | osvajao bi se preveliki broj bodova po kvizu, a ovako se dodatno motivira igrače da budu što bolji        |
 | Jači glas za više bodova (1 bod = 1 glas) | Jedan glas po igraču s dovoljno bodova | Nema razloga ni potrebe da neki glas vrijedi više, glasa se samo o temi kviza, svaki glas vrijedi jednako |
 
-### 2026-12-07 — E2: intervju za specifikaciju
+### 2026-12-07 - E2: intervju za specifikaciju
 
 - **Tražio sam:** da AI kao poslovni analitičar postavlja pitanja jedno po jedno prema tablicama odluka iz Vježbe 3 i na kraju popuni SPEC.md
 - **AI je vratio:** postavio je 12 pitanja, u SPEC-u je napisao korisnike i uloge, funkcije, odluke o tokenu i modulu, matricu ovlasti, te 40 kriterija, otvorena pitanja smo sva riješili (bilo ih je 7)
 - **Provjerio i ispravio:** AI je dodao bez da sam ja tražio: pravila za neriješen rezultat, provjere nulte adrese, odluku može li vlasnik biti voditelj, da se ne prikazuju nazivi timova na blockchainu, ja sam promijenio da vlasnik može biti voditelj, funkcije za vlasnika štiti OpenZeppelin, pa kad ih pozove netko drugi, poziv pada s greškom OwnableUnauthorizedAccount umjesto s mojom porukom "Samo vlasnik", rezultat se vraća samo kao broj glasova, sučelje će prikazati ostale detalje, sezone smo stavili u Izvan opsega (jedna sezona je jedan ugovor - u protivnom bi imali jako skupu transkaciju da na kraju svake sezone resetiramo bodove svim igračima), approve je zabranjen(nema prebacivanja bodova ni korištenja tuđih), vlasnik ne prima bodove i ne glasa, transferOwnership i renounceOwnership uvijek padaju
 - **Naučio sam:** da postoje naslijeđene funkcije iz OpenZeppelina(transfer, transferFrom, approve, renounceOwnership, transferOwnership) koje moramo zatvoriti kako ne bi radile mimo naših pravila, te da su otvorena pitanja bolja od nagađanja
 
-### 2026-12-07 — E2: AI kritičar specifikacije
+### 2026-12-07 - E2: AI kritičar specifikacije
 
 - **Tražio sam:** strogu recenziju specifikacije u novom razgovoru: kontradikcije, rubni slučajevi, zloupotrebe, neprovjerljivi kriteriji
 - **AI je vratio:** otprilike 30 nalaza u 4 skupine i 34 predložena kriterija
@@ -77,21 +77,21 @@ AI se držao upute i nije predlagao nove funkcionalnosti, ali je u pitanjima nud
 | 4.5 Razdvajanje kriterija s „ili“                         | odbijeno                    | jedan test već može provjeriti obje grane, razdvajanje bi udvostručilo broj kriterija                                                                                   |
 | 3.6 Duljina i duplikati tema                              | odbijeno (izvan opsega)     | za sadržaj teme je odgovoran voditelj                                                                                                                                   |
 
-### 2026-12-07 — E3: sučelje ugovora
+### 2026-12-07 - E3: sučelje ugovora
 
 - **Tražio sam:** da AI iz SPEC-a napiše dva sučelja, IKvizBodoviToken i IKvizBodoviModul, bez implementacije, s oznakama kriterija iznad svake funkcije, i da me pita umjesto da pretpostavlja
 - **AI je vratio:** prije pisanja postavio je 4 pitanja: o događajima, tipovima brojeva, ERC-20/Ownable funkcijama i potpisu jeOtvoreno, zatim je napisao sučelje u kojem token nasljeđuje IERC20Metadata, sam je označio da 3 funkcije nemaju kriterij
 - **Provjerio i ispravio:** našli smo 4 rupe u SPEC-u, odgovore sam upisao u SPEC - dodao sam K44 i K45 za funkcije bez kriterija, složio tablicu sljedivosti, te se sučelje kompajliralo u Remixu s 0.8.24 bez grešaka
 - **Naučio sam:** da pitanja koja AI postavlja otkrivaju što sam zaboravio odlučiti u specifikaciji, te zašto je nasljeđivanje IERC20Metadata bolje od ponovnog deklariranja svih ERC-20 funkcija (ugovor bi morao pisati dodatnu override kod svake funkcije, ista bi se funkcija nalazila na 2 mjesta)
 
-### 2026-12-08 — E3: ugovor tokena
+### 2026-12-08 - E3: ugovor tokena
 
 - **Tražio sam:** ugovor KvizBodovi koji implementira sučelje, na OpenZeppelin ERC20 i Ownable, s porukama iz SPEC-a
 - **AI je vratio:** ugovor koji sam nije mogao kompajlirati, 2 pitanja: spali s iznosom 0 i imena podataka u modelu
 - **Provjerio i ispravio:** kompajlirao sam u Remixu s 0.8.24 bez grešaka, odgovore na pitanja upisao u SPEC, te pročitao ugovor redak po redak
-- **Naučio sam:** zašto spali sam provjerava saldo prije \_burn, zašto je mapping voditelji private ili kako \_mint radi iako je transfer zatvoren
+- **Naučio sam:** da se uloga u Remixu mijenja računom, a ugovor sam po sebi zna tko ga zove po adresi pozivatelja, za testiranje sam morao mijenjati račune pozivatelja da vidim i testove koji padaju
 
-### 2026-12-08 — E3: provjera tokena u Remix VM-u
+### 2026-12-08 - E3: provjera tokena u Remix VM-u
 
 | Kriterij | Što sam kliknuo                                                                                   | Očekivano                                     | Dobiveno (poruka iz konzole)                                             |
 | -------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
