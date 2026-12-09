@@ -8,7 +8,7 @@
 
 ## Stack (koristi točno ove verzije)
 
-- Frontend: Vue 3 (script setup), Pinia, Vite, u mapi frontend/
+- Frontend: Vue 3 (script setup), Pinia, Vite, u mapi sucelje/
 - Pametni ugovori (od T4): Solidity ^0.8.24, OpenZeppelin Contracts 5.x,
   Hardhat 3 (ESM, JavaScript), testovi: Mocha + ethers v6
 - Mreža: Sepolia (chainId 11155111)
@@ -26,4 +26,7 @@
 
 ## Greške koje je AI već radio u ovom projektu
 
-- (dopunjava student)
+- Predlagao je forge build (Foundry), projekt koristi Hardhat: npx hardhat build i npx hardhat test. Kod uvijek treba stvarno kompajlirati prije predaje.
+- Za funkcije vlasnika pisao je poruku "Samo vlasnik" iako one koriste onlyOwner iz OpenZeppelina i padaju s OwnableUnauthorizedAccount, pa se vlastita poruka ne piše.
+- Sam je odabrao licencu iako uputa kaže da pita, ako nešto nije u docs/SPEC.md, treba pitati, a ne pretpostavljati.
+- Bez primjera piše testove u stilu Hardhata 2 (require, loadFixture)

@@ -130,3 +130,9 @@ AI se držao upute i nije predlagao nove funkcionalnosti, ali je u pitanjima nud
 - **AI je vratio:** sučelje s licencom MIT koju je sam odabrao, tek nakon toga je napomenuo da licenca nije u specifikaciji
 - **Provjerio i ispravio:** licenca MIT je za ovaj projekt u redu pa sam je zadržao
 - **Naučio sam:** da se AI ne drži uvijek upute, pa svaki rezultat treba pročitati, a ne samo pokrenuti
+
+### 2026-12-09 — E5: scenariji u sučelju
+
+![Dodjela bodova](slike/e5-dodjela.png)
+![Odbijena transakcija](slike/e5-odbijeno.png)
+![Rezultat glasanja](slike/e5-rezultat.png)
